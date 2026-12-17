@@ -48,7 +48,7 @@
     <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
     <cloudeko-database.version>0.1.0</cloudeko-database.version>
     <cloudeko-schema.version>0.1.0</cloudeko-schema.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <protobuf.version>4.37.0</protobuf.version>
     <vertx.version>5.2.4</vertx.version>
 
     <testcontainers.version>2.0.5</testcontainers.version>
