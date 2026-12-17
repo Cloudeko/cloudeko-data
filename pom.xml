@@ -45,9 +45,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>25</maven.compiler.release>
-    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
-    <cloudeko-database.version>0.1.0</cloudeko-database.version>
-    <cloudeko-schema.version>0.1.0</cloudeko-schema.version>
+    <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
+    <cloudeko-database.version>0.1.1</cloudeko-database.version>
+    <cloudeko-schema.version>0.1.1</cloudeko-schema.version>
     <protobuf.version>4.36.2</protobuf.version>
     <vertx.version>5.2.4</vertx.version>
 
