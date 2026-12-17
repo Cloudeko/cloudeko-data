@@ -1,7 +1,7 @@
 # Protobuf types
 
 The protobuf extension turns the value of each field of a table message into the value of its column, and back. The
-column type is the one that Leadseal gives the field.
+column type is the one that Cloudeko Schema gives the field.
 
 | Field                                       | Column type     | Value of the column                                     |
 | ------------------------------------------- | --------------- | ------------------------------------------------------- |
@@ -35,5 +35,5 @@ is a table, with the `ignore` option, is a relation and has no column. For more 
 
 ## Related
 
-- [Leadseal](https://github.com/zZHorizonZz/leadseal), which gives each field its column type
+- [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema), which gives each field its column type
 - [The protobuf JSON mapping](https://protobuf.dev/programming-guides/json/)

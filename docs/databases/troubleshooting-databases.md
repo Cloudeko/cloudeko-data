@@ -18,7 +18,7 @@ io.vertx.mssqlclient.MSSQLException: {number=544, ... message='Cannot insert exp
 ```
 
 **Cause:** An insert, or an upsert, that sets the key of an identity column. SQL Server fills an identity column
-itself, as Leadseal makes it.
+itself, as Cloudeko Schema makes it.
 
 **Fix:** Leave the key unset in an insert, as the protobuf extension does for an identity that the message does not
 set. An upsert of such a table conflicts on another unique field, with `Conflict.merge().on("email")`.
@@ -37,7 +37,7 @@ in Java.
 
 ## SQL Server loses the characters of some scripts
 
-**Cause:** A text column of type `VARCHAR`, which holds only the characters of its code page. Leadseal makes text
+**Cause:** A text column of type `VARCHAR`, which holds only the characters of its code page. Cloudeko Schema makes text
 columns `NVARCHAR` on SQL Server, but a table made by hand may differ.
 
 **Fix:** Make the column `NVARCHAR`. To compare emoji and other characters outside the Basic Multilingual Plane in

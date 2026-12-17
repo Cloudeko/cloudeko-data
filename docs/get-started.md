@@ -1,6 +1,6 @@
 # Get started
 
-In this guide, you add Cinder for PostgreSQL to a Maven project, map a protobuf message to a table, and read and
+In this guide, you add Cloudeko Data for PostgreSQL to a Maven project, map a protobuf message to a table, and read and
 write its rows through a backend.
 
 ## Prerequisites
@@ -8,7 +8,7 @@ write its rows through a backend.
 - Java 25 or later, Maven and Vert.x 5.
 - A GitHub account. GitHub Packages requires a token, also for public packages.
 - The Java classes of your protos, and a table made by the migrations that
-  [Leadseal](https://github.com/zZHorizonZz/leadseal) makes of the same protos. Cinder never runs DDL.
+  [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema) makes of the same protos. Cloudeko Data never runs DDL.
 - One of these databases, with its Vert.x client:
 
   | Database   | Minimum version | Vert.x client        |
@@ -28,20 +28,20 @@ write its rows through a backend.
    <repositories>
      <repository>
        <id>github</id>
-       <url>https://maven.pkg.github.com/zZHorizonZz/cinder</url>
+       <url>https://maven.pkg.github.com/cloudeko/cloudeko-data</url>
      </repository>
    </repositories>
 
    <dependencies>
      <dependency>
-       <groupId>dev.horizon</groupId>
-       <artifactId>cinder-database-postgres</artifactId>
-       <version>0.6.1-SNAPSHOT</version>
+       <groupId>dev.cloudeko</groupId>
+       <artifactId>cloudeko-data-postgres</artifactId>
+       <version>0.1.0-SNAPSHOT</version>
      </dependency>
      <dependency>
-       <groupId>dev.horizon</groupId>
-       <artifactId>cinder-extension-protobuf</artifactId>
-       <version>0.6.1-SNAPSHOT</version>
+       <groupId>dev.cloudeko</groupId>
+       <artifactId>cloudeko-data-extension-protobuf</artifactId>
+       <version>0.1.0-SNAPSHOT</version>
      </dependency>
    </dependencies>
    ```
@@ -63,19 +63,19 @@ write its rows through a backend.
    </settings>
    ```
 
-For MariaDB, SQL Server or SQLite, use `cinder-database-mariadb`, `cinder-database-sqlserver` or
-`cinder-database-sqlite`.
+For MariaDB, SQL Server or SQLite, use `cloudeko-data-mariadb`, `cloudeko-data-sqlserver` or
+`cloudeko-data-sqlite`.
 
 ## 2. Map a message
 
-Give the message the `leadseal.v1.table` option, and its key field the `primary_key` option:
+Give the message the `cloudeko.schema.v1.table` option, and its key field the `primary_key` option:
 
 ```proto
 message Order {
-  option (leadseal.v1.table) = {name: "orders"};
+  option (cloudeko.schema.v1.table) = {name: "orders"};
 
-  int64 id = 1 [(leadseal.v1.column).primary_key = true];
-  string state = 2 [(leadseal.v1.column).text = {length: 20}];
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string state = 2 [(cloudeko.schema.v1.column).text = {length: 20}];
   int64 total_cents = 3;
 }
 ```
@@ -110,7 +110,7 @@ public record OrdersBackend(Database database) implements Backend<Order, Long> {
 }
 ```
 
-`query()` gives a Basepoint `Query` of the table, in which you name fields. `list` runs it and reads the entities.
+`query()` gives a Cloudeko Database `Query` of the table, in which you name fields. `list` runs it and reads the entities.
 
 ## 5. Read and write rows
 

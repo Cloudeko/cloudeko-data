@@ -9,23 +9,23 @@ java.lang.IllegalArgumentException: No model source of the database knows the ty
 ```
 
 **Cause:** `database.table(prototype)`, `database.model(prototype)` or a backend of a type that no extension of the
-database maps. A protobuf message needs the protobuf extension, and the `leadseal.v1.table` option.
+database maps. A protobuf message needs the protobuf extension, and the `cloudeko.schema.v1.table` option.
 
 **Fix:** Add the extension to the builder, `Database.builder(pool, driver).extension(new ProtobufExtension())`, and
-give the message the `leadseal.v1.table` option.
+give the message the `cloudeko.schema.v1.table` option.
 
 **Verify:** `database.model(Order.getDefaultInstance()).table()` gives the name of the table.
 
 ## The table message ... has no primary key
 
 ```text
-java.lang.IllegalArgumentException: The table message shop.v1.Order has no primary key. Set (leadseal.v1.column).primary_key on its key fields.
+java.lang.IllegalArgumentException: The table message shop.v1.Order has no primary key. Set (cloudeko.schema.v1.column).primary_key on its key fields.
 ```
 
-**Cause:** A message with the `leadseal.v1.table` option and no field with the `primary_key` option. Cinder finds
+**Cause:** A message with the `cloudeko.schema.v1.table` option and no field with the `primary_key` option. Cloudeko Data finds
 rows by their key, so every table needs one.
 
-**Fix:** Set `(leadseal.v1.column).primary_key = true` on the key field, or on each field of a key of more fields.
+**Fix:** Set `(cloudeko.schema.v1.column).primary_key = true` on the key field, or on each field of a key of more fields.
 
 **Verify:** `database.model(Order.getDefaultInstance()).key()` lists the key fields.
 
@@ -39,7 +39,7 @@ java.lang.IllegalArgumentException: The relation shop.v1.Shipment.billing needs 
 messages, or more than one. The foreign key tells which fields join the rows.
 
 **Fix:** With two or more foreign keys, name the one of the relation with `join`. With none, give the field of the
-other table the `foreign_key` option, such as `int64 order_id = 2 [(leadseal.v1.column).foreign_key = {message:
+other table the `foreign_key` option, such as `int64 order_id = 2 [(cloudeko.schema.v1.column).foreign_key = {message:
 "shop.v1.Order"}]`, or, for a relation of many to many, name its link table with `through`. See
 [Map protobuf messages](map-protobuf-messages.md#name-the-joins-of-relations).
 

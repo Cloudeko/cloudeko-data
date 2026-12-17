@@ -1,7 +1,7 @@
-# Cinder
+# Cloudeko Data
 
-Cinder reads and writes the rows of a SQL database as entities, such as protobuf messages. You build statements with
-[Basepoint](https://github.com/zZHorizonZz/basepoint) and name the fields of your entities in them. Cinder maps the
+Cloudeko Data reads and writes the rows of a SQL database as entities, such as protobuf messages. You build statements with
+[Cloudeko Database](https://github.com/cloudeko/cloudeko-database) and name the fields of your entities in them. Cloudeko Data maps the
 fields to their columns, sends each value in the form that its column stores, runs the statement on a Vert.x SQL
 client, and reads the rows back into entities. It runs on PostgreSQL, MariaDB, SQL Server and SQLite.
 

@@ -5,7 +5,7 @@ Vert.x stream. It holds at most one batch in memory.
 
 ## Before you begin
 
-The examples use an `OrdersBackend` of `Order` messages, with the filters of `dev.horizon.basepoint.filter.Filter`
+The examples use an `OrdersBackend` of `Order` messages, with the filters of `dev.cloudeko.database.filter.Filter`
 imported statically. Run them on a Vert.x context.
 
 ## Stream a query

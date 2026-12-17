@@ -1,7 +1,7 @@
 # Writes
 
-A write inserts entities, or runs a Basepoint update or delete of a table, in which you name the fields of the model.
-Cinder sends each value through the codecs of its field, runs the parts of the model, and reads back the rows you
+A write inserts entities, or runs a Cloudeko Database update or delete of a table, in which you name the fields of the model.
+Cloudeko Data sends each value through the codecs of its field, runs the parts of the model, and reads back the rows you
 wrote when you ask for them.
 
 ## Features
@@ -22,4 +22,4 @@ in [Troubleshooting writes](troubleshooting-writes.md).
 
 - [Reads](../reads/README.md)
 - [Transactions](../transactions/README.md)
-- [Basepoint writes](https://github.com/zZHorizonZz/basepoint/blob/main/docs/writes/README.md)
+- [Cloudeko Database writes](https://github.com/cloudeko/cloudeko-database/blob/main/docs/writes/README.md)

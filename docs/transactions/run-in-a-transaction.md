@@ -6,7 +6,7 @@ or rolls back by itself. Outside a transaction, each statement commits as it run
 
 ## Before you begin
 
-The examples use backends of orders and payments, with the filters of `dev.horizon.basepoint.filter.Filter` imported
+The examples use backends of orders and payments, with the filters of `dev.cloudeko.database.filter.Filter` imported
 statically. Start a transaction on a Vert.x context, such as in a verticle or a handler. Off every context, it runs on
 the context of the connections of the pool.
 

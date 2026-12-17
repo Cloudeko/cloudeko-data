@@ -1,6 +1,6 @@
 # Reads
 
-A read is a Basepoint `Query` of a table, in which you name the fields of the model. A backend or a table runs it,
+A read is a Cloudeko Database `Query` of a table, in which you name the fields of the model. A backend or a table runs it,
 and reads the rows into entities. Start a query with `query()` of a backend or a table.
 
 ## Features
@@ -23,5 +23,5 @@ errors of reads are in [Troubleshooting reads](troubleshooting-reads.md).
 ## Related
 
 - [Writes](../writes/README.md)
-- [Basepoint queries](https://github.com/zZHorizonZz/basepoint/blob/main/docs/queries/README.md)
-- [Basepoint filters](https://github.com/zZHorizonZz/basepoint/blob/main/docs/filters/README.md)
+- [Cloudeko Database queries](https://github.com/cloudeko/cloudeko-database/blob/main/docs/queries/README.md)
+- [Cloudeko Database filters](https://github.com/cloudeko/cloudeko-database/blob/main/docs/filters/README.md)

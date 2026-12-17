@@ -1,18 +1,18 @@
 # Models
 
 A model maps a type of entity to a table. A backend gives the type the operations of its domain, and a table runs
-the Basepoint statements of the model.
+the Cloudeko Database statements of the model.
 
 ## Models and model sources
 
 A `Model` has the table name, the fields and their columns, the key, the relations, and how to build an entity from
-the values of a row. Statements name the fields of the model, and Cinder maps each one to its column. A statement can
+the values of a row. Statements name the fields of the model, and Cloudeko Data maps each one to its column. A statement can
 also name a column, such as `created_at` for the field `create_time`.
 
 A `ModelSource` gives the model of a type, from an entity of the type, such as `Order.getDefaultInstance()`. It reads
 what it needs from the entity, never from the class, so it reads the types of a module that does not open its
 packages. The database asks the sources of its extensions in order, and uses the first model it gets. The protobuf
-extension is the model source of messages with the `leadseal.v1.table` option. See
+extension is the model source of messages with the `cloudeko.schema.v1.table` option. See
 [Map protobuf messages](map-protobuf-messages.md).
 
 ## Computed fields and relations
@@ -53,7 +53,7 @@ Every other method of `Backend` has a default:
 - **As a resource:** `list(PageRequest)` for an AIP List method, and `update(entity, updateMask)` for an AIP Update
   method.
 - **Writes of entities:** `insert`, `insertAll` and `upsert`.
-- **Statements:** `query()`, `update()` and `delete()` start Basepoint's builders, and `list`, `first`, `single`,
+- **Statements:** `query()`, `update()` and `delete()` start Cloudeko Database's builders, and `list`, `first`, `single`,
   `count`, `exists`, `page`, `stream`, `execute` and `returning` run them.
 
 The key `K` is the value of the key field. The methods by key take a table whose key has one column. A backend of a
@@ -65,7 +65,7 @@ An extension adds operations to backends as an interface that extends `Backend`,
 
 ## Tables
 
-`backend.table()`, or `database.table(prototype)`, gives the `Table<E>` of a type. A table runs Basepoint statements
+`backend.table()`, or `database.table(prototype)`, gives the `Table<E>` of a type. A table runs Cloudeko Database statements
 for the model: it checks that a statement is of its table, runs the parts of the model, maps the fields to their
 columns, sends each value through the codecs of its field, and reads the rows into entities. A backend runs its
 statements on its table.

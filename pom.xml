@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>dev.horizon</groupId>
-  <artifactId>cinder-parent</artifactId>
-  <version>0.6.1-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-data-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
-  <name>Cinder</name>
-  <description>Backends for entities on SQL databases, over Basepoint and Vert.x, with protobuf messages as an
+  <name>Cloudeko Data</name>
+  <description>Backends for entities on SQL databases, over Cloudeko Database and Vert.x, with protobuf messages as an
     extension.</description>
-  <url>https://github.com/zZHorizonZz/cinder</url>
+  <url>https://github.com/cloudeko/cloudeko-data</url>
   <licenses>
     <license>
       <name>Apache License, Version 2.0</name>
@@ -16,38 +16,38 @@
     </license>
   </licenses>
   <scm>
-    <connection>scm:git:https://github.com/zZHorizonZz/cinder.git</connection>
-    <developerConnection>scm:git:git@github.com:zZHorizonZz/cinder.git</developerConnection>
-    <url>https://github.com/zZHorizonZz/cinder</url>
+    <connection>scm:git:https://github.com/cloudeko/cloudeko-data.git</connection>
+    <developerConnection>scm:git:git@github.com:cloudeko/cloudeko-data.git</developerConnection>
+    <url>https://github.com/cloudeko/cloudeko-data</url>
     <tag>HEAD</tag>
   </scm>
   <distributionManagement>
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/cinder</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-data</url>
     </repository>
     <snapshotRepository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/cinder</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-data</url>
     </snapshotRepository>
   </distributionManagement>
   <modules>
-    <module>cinder-database</module>
-    <module>cinder-database-postgres</module>
-    <module>cinder-database-mariadb</module>
-    <module>cinder-database-sqlserver</module>
-    <module>cinder-database-sqlite</module>
-    <module>cinder-extension-protobuf</module>
+    <module>cloudeko-data</module>
+    <module>cloudeko-data-postgres</module>
+    <module>cloudeko-data-mariadb</module>
+    <module>cloudeko-data-sqlserver</module>
+    <module>cloudeko-data-sqlite</module>
+    <module>cloudeko-data-extension-protobuf</module>
   </modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>25</maven.compiler.release>
-    <aquery.version>0.4.0</aquery.version>
-    <basepoint.version>0.4.1</basepoint.version>
-    <leadseal.version>0.3.1</leadseal.version>
+    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
+    <cloudeko-database.version>0.1.0</cloudeko-database.version>
+    <cloudeko-schema.version>0.1.0</cloudeko-schema.version>
     <protobuf.version>4.36.2</protobuf.version>
     <vertx.version>5.2.1</vertx.version>
 
@@ -61,50 +61,50 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>aquery-internal</artifactId>
-        <version>${aquery.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-aip-internal</artifactId>
+        <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>basepoint-dialect</artifactId>
-        <version>${basepoint.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-database-dialect</artifactId>
+        <version>${cloudeko-database.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>basepoint-dialect-postgres</artifactId>
-        <version>${basepoint.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-database-dialect-postgres</artifactId>
+        <version>${cloudeko-database.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>basepoint-dialect-mariadb</artifactId>
-        <version>${basepoint.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-database-dialect-mariadb</artifactId>
+        <version>${cloudeko-database.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>basepoint-dialect-sqlserver</artifactId>
-        <version>${basepoint.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-database-dialect-sqlserver</artifactId>
+        <version>${cloudeko-database.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>basepoint-dialect-sqlite</artifactId>
-        <version>${basepoint.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-database-dialect-sqlite</artifactId>
+        <version>${cloudeko-database.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>cinder-database</artifactId>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-data</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>cinder-database</artifactId>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-data</artifactId>
         <version>${project.version}</version>
         <type>test-jar</type>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>leadseal-protobuf</artifactId>
-        <version>${leadseal.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-schema-protobuf</artifactId>
+        <version>${cloudeko-schema.version}</version>
       </dependency>
       <dependency>
         <groupId>com.google.protobuf</groupId>
@@ -161,16 +161,16 @@
   </dependencyManagement>
   <repositories>
     <repository>
-      <id>github-basepoint</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/basepoint</url>
+      <id>github-cloudeko-database</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
     </repository>
     <repository>
-      <id>github-aquery</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/aquery</url>
+      <id>github-cloudeko-aip</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
     </repository>
     <repository>
-      <id>github-leadseal</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+      <id>github-cloudeko-schema</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
     </repository>
   </repositories>
   <build>

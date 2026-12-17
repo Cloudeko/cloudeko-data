@@ -21,9 +21,9 @@ A codec stores a value of a field in another form, and gives the entity the orig
    }
 
    message Customer {
-     option (leadseal.v1.table) = {name: "customers"};
+     option (cloudeko.schema.v1.table) = {name: "customers"};
 
-     string id = 1 [(leadseal.v1.column).primary_key = true];
+     string id = 1 [(cloudeko.schema.v1.column).primary_key = true];
      string email = 2 [(obfuscation.v1.obfuscated) = true];
    }
    ```
@@ -69,7 +69,7 @@ A codec stores a value of a field in another form, and gives the entity the orig
 
 A part changes the fields that a write sends, in `write`. It gets them as a map of each field to its value: the values
 of each entity of an insert, or the fields that an update sets. A value from Java is a plain value. A value that the
-database computes is a Basepoint expression, and the write reads it back with `RETURNING`, so the entity that it
+database computes is a Cloudeko Database expression, and the write reads it back with `RETURNING`, so the entity that it
 gives has the value. A field that the map leaves out keeps the default of its column in an insert, and its value in
 an update.
 
@@ -141,7 +141,7 @@ A version works the same way, with `Expression.add(Expression.column("version"),
 
 ## Keep tenants apart
 
-A part can narrow the statements of its model, in `shape`, with Basepoint's `statement.where(filter)`. It joins the
+A part can narrow the statements of its model, in `shape`, with Cloudeko Database's `statement.where(filter)`. It joins the
 filter of the statement, or adds one. The query of an include is an operation of the related model, so the parts of
 that model narrow the related rows.
 
@@ -203,7 +203,7 @@ public final class MetricsExtension implements Extension, Interceptor {
   @Override
   public <R> Future<R> intercept(Invocation<R> invocation, Chain<R> next) {
     Timer.Sample sample = Timer.start(registry);
-    return next.proceed(invocation).andThen(done -> sample.stop(registry.timer("cinder.statement", "table",
+    return next.proceed(invocation).andThen(done -> sample.stop(registry.timer("cloudeko.data.statement", "table",
         invocation.model().table(), "kind", invocation.kind().name())));
   }
 }
@@ -211,7 +211,7 @@ public final class MetricsExtension implements Extension, Interceptor {
 
 ## Change the SQL of every statement
 
-A Basepoint decorator of every node, such as one that writes a clause in the syntax of a dialect, goes in
+A Cloudeko Database decorator of every node, such as one that writes a clause in the syntax of a dialect, goes in
 `decorator()`. It chains with the decorator of the dialect.
 
 ## Verify

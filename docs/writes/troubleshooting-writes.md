@@ -5,7 +5,7 @@ The errors of inserts, updates and deletes, the most frequent first.
 ## DuplicateKeyException
 
 ```text
-dev.horizon.cinder.DuplicateKeyException: ERROR: duplicate key value violates unique constraint "orders_pkey" (23505)
+dev.cloudeko.data.DuplicateKeyException: ERROR: duplicate key value violates unique constraint "orders_pkey" (23505)
 ```
 
 **Cause:** An insert of a row whose key or unique fields another row has. The message is that of the database, so it
@@ -19,10 +19,10 @@ differs on each database. `exception.model()` gives the model of the table.
 ## The update has no filter. Add a filter with where(), or call all() to...
 
 ```text
-dev.horizon.basepoint.UnfilteredWriteException: The update has no filter. Add a filter with where(), or call all() to update every row.
+dev.cloudeko.database.UnfilteredWriteException: The update has no filter. Add a filter with where(), or call all() to update every row.
 ```
 
-**Cause:** An update or a delete without `where` and without `all()`. Basepoint refuses it, so that a forgotten
+**Cause:** An update or a delete without `where` and without `all()`. Cloudeko Database refuses it, so that a forgotten
 filter does not change every row of the table. The delete has the same error: `The delete has no filter.`
 
 **Fix:** Add the filter of the rows to change with `where`. If you mean every row, call `all()`.
@@ -78,7 +78,7 @@ io.vertx.pgclient.PgException: ERROR: null value in column "state" of relation "
 text longer than its column. The message is that of the database.
 
 **Fix:** Set a value that the column holds. A field without a value in an insert keeps the default of its column if
-the parts of the model leave it out, as the protobuf extension does for the columns with a Leadseal default.
+the parts of the model leave it out, as the protobuf extension does for the columns with a Cloudeko Schema default.
 
 **Verify:** The write runs, and the row has the value.
 
@@ -100,4 +100,4 @@ entities without a conflict.
 
 - [Write rows](write-rows.md)
 - [Troubleshooting reads](../reads/troubleshooting-reads.md)
-- [Basepoint troubleshooting writes](https://github.com/zZHorizonZz/basepoint/blob/main/docs/writes/troubleshooting-writes.md)
+- [Cloudeko Database troubleshooting writes](https://github.com/cloudeko/cloudeko-database/blob/main/docs/writes/troubleshooting-writes.md)

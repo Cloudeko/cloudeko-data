@@ -1,13 +1,13 @@
-# Cinder
+# Cloudeko Data
 
-Cinder is a Java library that gives each type of entity a backend on a SQL database: the rows of its table, with
+Cloudeko Data is a Java library that gives each type of entity a backend on a SQL database: the rows of its table, with
 queries, includes, pages, writes and transactions. It runs on PostgreSQL, MariaDB, SQL Server and SQLite, through the
-Vert.x SQL clients. You build each statement with [Basepoint](https://github.com/zZHorizonZz/basepoint), naming the
-fields of your entities, and Cinder maps them to their columns, runs the statement and reads the rows back.
+Vert.x SQL clients. You build each statement with [Cloudeko Database](https://github.com/cloudeko/cloudeko-database), naming the
+fields of your entities, and Cloudeko Data maps them to their columns, runs the statement and reads the rows back.
 
 The core knows no schema language. A model source maps types to tables. The protobuf extension maps the messages that
-have the `leadseal.v1` options, which [Leadseal](https://github.com/zZHorizonZz/leadseal) makes migrations of, so one
-proto is both the schema and the mapping. Cinder never runs DDL.
+have the `cloudeko.schema.v1` options, which [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema) makes migrations of, so one
+proto is both the schema and the mapping. Cloudeko Data never runs DDL.
 
 ```java
 Database database = Database.builder(pool, new PostgresDriver()).extension(new ProtobufExtension()).build();
@@ -34,21 +34,21 @@ Future<List<Order>> open = orders.list(orders.query()
 
 ## Get started
 
-To add Cinder to a project and write your first backend, see [Get started](docs/get-started.md).
+To add Cloudeko Data to a project and write your first backend, see [Get started](docs/get-started.md).
 
 ## Modules
 
 | Module                      | Package                        | Contents                                                                         |
 | --------------------------- | ------------------------------ | -------------------------------------------------------------------------------- |
-| `cinder-database`           | `dev.horizon.cinder`           | Models, backends, tables, extensions, and the database                           |
-| `cinder-database-postgres`  | `dev.horizon.cinder.postgres`  | `PostgresDriver`, on the PostgreSQL client of Vert.x                             |
-| `cinder-database-mariadb`   | `dev.horizon.cinder.mariadb`   | `MariaDbDriver`, on the MySQL client of Vert.x                                   |
-| `cinder-database-sqlserver` | `dev.horizon.cinder.sqlserver` | `SqlServerDriver`, on the SQL Server client of Vert.x                            |
-| `cinder-database-sqlite`    | `dev.horizon.cinder.sqlite`    | `SqliteDriver`, on the JDBC client of Vert.x                                     |
-| `cinder-extension-protobuf` | `dev.horizon.cinder.protobuf`  | The models of protobuf messages, the codec of their fields, and `ProtobufMapper` |
+| `cloudeko-data`           | `dev.cloudeko.data`           | Models, backends, tables, extensions, and the database                           |
+| `cloudeko-data-postgres`  | `dev.cloudeko.data.postgres`  | `PostgresDriver`, on the PostgreSQL client of Vert.x                             |
+| `cloudeko-data-mariadb`   | `dev.cloudeko.data.mariadb`   | `MariaDbDriver`, on the MySQL client of Vert.x                                   |
+| `cloudeko-data-sqlserver` | `dev.cloudeko.data.sqlserver` | `SqlServerDriver`, on the SQL Server client of Vert.x                            |
+| `cloudeko-data-sqlite`    | `dev.cloudeko.data.sqlite`    | `SqliteDriver`, on the JDBC client of Vert.x                                     |
+| `cloudeko-data-extension-protobuf` | `dev.cloudeko.data.protobuf`  | The models of protobuf messages, the codec of their fields, and `ProtobufMapper` |
 
-Each driver module depends on `cinder-database`. Add only the driver that you use. On the module path, each module is
-named after its package, such as `dev.horizon.cinder.postgres`.
+Each driver module depends on `cloudeko-data`. Add only the driver that you use. On the module path, each module is
+named after its package, such as `dev.cloudeko.data.postgres`.
 
 ## Documentation
 
@@ -63,8 +63,8 @@ The documentation is in [docs](docs/README.md), by area:
 
 ## Run the tests
 
-Each driver module runs the contract tests of `cinder-database` against its database. The contract tests are in the
-test JAR of `cinder-database`. Testcontainers starts PostgreSQL, MariaDB and SQL Server in Docker, and SQLite runs in
+Each driver module runs the contract tests of `cloudeko-data` against its database. The contract tests are in the
+test JAR of `cloudeko-data`. Testcontainers starts PostgreSQL, MariaDB and SQL Server in Docker, and SQLite runs in
 process. Start Docker, then run:
 
 ```sh
@@ -75,16 +75,16 @@ To test another server version, set its image with a system property:
 
 | Property                      | Default                                      |
 | ----------------------------- | -------------------------------------------- |
-| `cinder.test.postgres.image`  | `postgres:17-alpine`                         |
-| `cinder.test.mariadb.image`   | `mariadb:11.8`                               |
-| `cinder.test.sqlserver.image` | `mcr.microsoft.com/mssql/server:2022-latest` |
+| `cloudeko.data.test.postgres.image`  | `postgres:17-alpine`                         |
+| `cloudeko.data.test.mariadb.image`   | `mariadb:11.8`                               |
+| `cloudeko.data.test.sqlserver.image` | `mcr.microsoft.com/mssql/server:2022-latest` |
 
-For example: `mvn verify -Dcinder.test.mariadb.image=mariadb:11.4`.
+For example: `mvn verify -Dcloudeko.data.test.mariadb.image=mariadb:11.4`.
 
 ## Resources
 
-- [Basepoint](https://github.com/zZHorizonZz/basepoint), which writes the SQL of each database
-- [Leadseal](https://github.com/zZHorizonZz/leadseal), which makes the migrations of the protobuf tables, and has
+- [Cloudeko Database](https://github.com/cloudeko/cloudeko-database), which writes the SQL of each database
+- [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema), which makes the migrations of the protobuf tables, and has
   their options
 - [Vert.x SQL clients](https://vertx.io/docs/vertx-sql-client/java/), which run the statements
 - [AIP-132](https://google.aip.dev/132), [AIP-158](https://google.aip.dev/158) and

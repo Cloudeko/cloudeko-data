@@ -7,12 +7,12 @@ own JSON functions, so a list of orders with their items is one statement, not o
 
 - The model has the relation, such as `items` of an order. For protobuf messages, see
   [Map protobuf messages](../models/map-protobuf-messages.md).
-- The examples use an `OrdersBackend` of `Order` messages, with the filters of `dev.horizon.basepoint.filter.Filter`
+- The examples use an `OrdersBackend` of `Order` messages, with the filters of `dev.cloudeko.database.filter.Filter`
   imported statically.
 
 ## Include a relation
 
-1. Start the query of the related rows with `related`. It is a Basepoint query of the related table, joined to each
+1. Start the query of the related rows with `related`. It is a Cloudeko Database query of the related table, joined to each
    row of the outer query by the fields of the relation:
 
    ```java
@@ -84,4 +84,4 @@ orders.list(orders.query().include("items", orders.related("items")
 
 - [Read rows](read-rows.md)
 - [Troubleshooting reads](troubleshooting-reads.md)
-- [Basepoint includes](https://github.com/zZHorizonZz/basepoint/blob/main/docs/queries/include-related-rows.md)
+- [Cloudeko Database includes](https://github.com/cloudeko/cloudeko-database/blob/main/docs/queries/include-related-rows.md)

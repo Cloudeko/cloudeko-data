@@ -33,8 +33,8 @@ java.lang.IllegalArgumentException: The model of the table orders has no field t
 
 ## A filter of a part names the column of another table
 
-**Cause:** A filter node of your own, such as one that renders a subquery, gets columns that Cinder does not map,
-because Cinder maps the fields only in the nodes of Basepoint.
+**Cause:** A filter node of your own, such as one that renders a subquery, gets columns that Cloudeko Data does not map,
+because Cloudeko Data maps the fields only in the nodes of Cloudeko Database.
 
 **Fix:** Give the node the columns of the model, such as `model.field("parent_id").orElseThrow().column()`, rather
 than the names of fields.

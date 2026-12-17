@@ -1,5 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "38d89058780e1856c3f92acffe0967177c01f7e1",
   "release-type": "maven",
   "bump-minor-pre-major": true,
   "initial-version": "0.1.0",
@@ -12,12 +13,12 @@
     ".": {
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
-        "cinder-database/pom.xml",
-        "cinder-database-postgres/pom.xml",
-        "cinder-database-mariadb/pom.xml",
-        "cinder-database-sqlserver/pom.xml",
-        "cinder-database-sqlite/pom.xml",
-        "cinder-extension-protobuf/pom.xml",
+        "cloudeko-data/pom.xml",
+        "cloudeko-data-postgres/pom.xml",
+        "cloudeko-data-mariadb/pom.xml",
+        "cloudeko-data-sqlserver/pom.xml",
+        "cloudeko-data-sqlite/pom.xml",
+        "cloudeko-data-extension-protobuf/pom.xml",
         "docs/get-started.md"
       ]
     }

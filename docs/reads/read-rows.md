@@ -8,9 +8,9 @@ The examples use an `OrdersBackend` of `Order` messages, as [Get started](../get
 imports:
 
 ```java
-import static dev.horizon.basepoint.Direction.DESC;
-import static dev.horizon.basepoint.expression.Expression.*;
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.Direction.DESC;
+import static dev.cloudeko.database.expression.Expression.*;
+import static dev.cloudeko.database.filter.Filter.*;
 ```
 
 ## Find rows
@@ -23,7 +23,7 @@ import static dev.horizon.basepoint.filter.Filter.*;
    Future<Boolean> exists = orders.existsById(42L);
    ```
 
-2. Find rows by a filter, as a Basepoint filter or as AIP-160 text, and sort them:
+2. Find rows by a filter, as a Cloudeko Database filter or as AIP-160 text, and sort them:
 
    ```java
    Future<List<Order>> large = orders.list(orders.query().where(gt("total_cents", 10_000)).limit(50));
@@ -73,7 +73,7 @@ the rows whose map has the key `env`.
 
 ## Filter by a function of a field
 
-Basepoint's expressions name fields too, and Cinder maps them inside `concat`, the functions, `length`, moved
+Cloudeko Database's expressions name fields too, and Cloudeko Data maps them inside `concat`, the functions, `length`, moved
 timestamps and `when`:
 
 ```java
@@ -123,7 +123,7 @@ field, or of no field, fails the read: the entity would lose it. Read such value
 ## Read with statements of other tables
 
 A filter, a value or a relation can be a statement of another table: `exists`, `subquery`, `relation` and its paths,
-such as `column("orders", "create_time")`, and a WITH query. Cinder maps the fields of each statement with the model
+such as `column("orders", "create_time")`, and a WITH query. Cloudeko Data maps the fields of each statement with the model
 of its table, and sends its values through the codecs of that model:
 
 ```java
@@ -176,4 +176,4 @@ one.
 
 - [Include related rows](include-related-rows.md)
 - [List pages](list-pages.md)
-- [Basepoint filters](https://github.com/zZHorizonZz/basepoint/blob/main/docs/filters/filter-rows.md)
+- [Cloudeko Database filters](https://github.com/cloudeko/cloudeko-database/blob/main/docs/filters/filter-rows.md)

@@ -1,6 +1,6 @@
 # Add an operation
 
-An operation is a method that builds a Basepoint statement and runs it on a table. A backend has the operations of
+An operation is a method that builds a Cloudeko Database statement and runs it on a table. A backend has the operations of
 its own domain as methods, and an extension gives an operation to every backend that wants it, as an interface that
 extends `Backend`. This guide adds a `descendants` operation, which reads a subtree of a tree of categories.
 
@@ -10,18 +10,18 @@ The table of the tree names the parent of each row:
 
 ```proto
 message Category {
-  option (leadseal.v1.table) = {name: "categories"};
+  option (cloudeko.schema.v1.table) = {name: "categories"};
 
-  string id = 1 [(leadseal.v1.column).primary_key = true];
-  optional string parent_id = 2 [(leadseal.v1.column).foreign_key = {message: "shop.v1.Category"}];
+  string id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  optional string parent_id = 2 [(cloudeko.schema.v1.column).foreign_key = {message: "shop.v1.Category"}];
   string name = 3;
 }
 ```
 
 ## Add the operation
 
-1. Write the filter. A Basepoint filter can be any node, so the recursive query of a subtree is a filter of its own.
-   Cinder does not know this node, so it renders the columns that it gets as they are:
+1. Write the filter. A Cloudeko Database filter can be any node, so the recursive query of a subtree is a filter of its own.
+   Cloudeko Data does not know this node, so it renders the columns that it gets as they are:
 
    ```java
    public record InTree(String table, String key, String parent, Object root, int depth) implements Filter {

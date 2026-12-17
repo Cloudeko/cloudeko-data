@@ -1,16 +1,16 @@
 # Map protobuf messages
 
-The protobuf extension maps each message that has the `leadseal.v1.table` option to its table, as Leadseal makes the
+The protobuf extension maps each message that has the `cloudeko.schema.v1.table` option to its table, as Cloudeko Schema makes the
 migrations of the table. One proto is both the schema and the mapping.
 
 ## Before you begin
 
 - Generate the Java classes of your protos.
-- Create the tables with the migrations that Leadseal makes of the same protos. Cinder never runs DDL.
+- Create the tables with the migrations that Cloudeko Schema makes of the same protos. Cloudeko Data never runs DDL.
 
 ## Define the tables
 
-1. Give each table message the `leadseal.v1.table` option, and each key field the `primary_key` option:
+1. Give each table message the `cloudeko.schema.v1.table` option, and each key field the `primary_key` option:
 
    ```proto
    syntax = "proto3";
@@ -18,35 +18,35 @@ migrations of the table. One proto is both the schema and the mapping.
    package shop.v1;
 
    import "google/protobuf/timestamp.proto";
-   import "leadseal/v1/options.proto";
+   import "cloudeko/schema/v1/options.proto";
 
    message Customer {
-     option (leadseal.v1.table) = {name: "customers"};
+     option (cloudeko.schema.v1.table) = {name: "customers"};
 
-     string id = 1 [(leadseal.v1.column).primary_key = true];
-     string email = 2 [(leadseal.v1.column).unique = true];
+     string id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+     string email = 2 [(cloudeko.schema.v1.column).unique = true];
    }
 
    message Order {
-     option (leadseal.v1.table) = {name: "orders"};
+     option (cloudeko.schema.v1.table) = {name: "orders"};
 
-     int64 id = 1 [(leadseal.v1.column).primary_key = true];
-     string customer_id = 2 [(leadseal.v1.column) = {index: true, foreign_key: {message: "shop.v1.Customer"}}];
-     string state = 3 [(leadseal.v1.column).text = {length: 20}];
+     int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+     string customer_id = 2 [(cloudeko.schema.v1.column) = {index: true, foreign_key: {message: "shop.v1.Customer"}}];
+     string state = 3 [(cloudeko.schema.v1.column).text = {length: 20}];
      int64 total_cents = 4;
      int32 version = 5;
      google.protobuf.Timestamp create_time = 6;
      optional google.protobuf.Timestamp cancel_time = 7;
 
-     Customer customer = 8 [(leadseal.v1.column).ignore = true];
-     repeated OrderItem items = 9 [(leadseal.v1.column).ignore = true];
+     Customer customer = 8 [(cloudeko.schema.v1.column).ignore = true];
+     repeated OrderItem items = 9 [(cloudeko.schema.v1.column).ignore = true];
    }
 
    message OrderItem {
-     option (leadseal.v1.table) = {name: "order_items"};
+     option (cloudeko.schema.v1.table) = {name: "order_items"};
 
-     int64 id = 1 [(leadseal.v1.column).primary_key = true];
-     int64 order_id = 2 [(leadseal.v1.column).foreign_key = {message: "shop.v1.Order", on_delete: ACTION_CASCADE}];
+     int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+     int64 order_id = 2 [(cloudeko.schema.v1.column).foreign_key = {message: "shop.v1.Order", on_delete: ACTION_CASCADE}];
      string product = 3;
      int32 quantity = 4;
      int32 position = 5;
@@ -85,7 +85,7 @@ one foreign key, fails as [Troubleshooting models](troubleshooting-models.md) de
 
 ## Read computed fields
 
-An ignored field that is not a relation, such as `int64 order_count = 3 [(leadseal.v1.column).ignore = true]`, has no
+An ignored field that is not a relation, such as `int64 order_count = 3 [(cloudeko.schema.v1.column).ignore = true]`, has no
 column. A query fills it by selecting a value under its name, as
 [Read rows](../reads/read-rows.md#read-computed-values) shows, and no write sends it.
 
@@ -109,8 +109,8 @@ Database database = Database.builder(pool, new PostgresDriver())
 
 ## Leave values to the database
 
-The protobuf extension gives each model a part, `ProtobufLeadsealAdapter`, that leaves the columns that the database fills to
-it, as their Leadseal options say:
+The protobuf extension gives each model a part, `ProtobufSchemaAdapter`, that leaves the columns that the database fills to
+it, as their Cloudeko Schema options say:
 
 | Option of the field                                                     | Left out of                                  |
 | ----------------------------------------------------------------------- | -------------------------------------------- |
@@ -123,8 +123,8 @@ field, such as `update(order, "*")`, leaves it out, as AIP-134 ignores output-on
 
 To decide by options of your own, give a part in an extension of your own, as
 [Write an extension](../extensions/write-an-extension.md#fill-in-values) shows. `ProtobufField.unset(value)` tells
-whether a value is that of a message that does not set the field, and `ProtobufLeadsealAdapter.hasDefault(options)` and
-`ProtobufLeadsealAdapter.isGenerated(options)` read the Leadseal options of a field.
+whether a value is that of a message that does not set the field, and `ProtobufSchemaAdapter.hasDefault(options)` and
+`ProtobufSchemaAdapter.isGenerated(options)` read the Cloudeko Schema options of a field.
 
 ## Read custom field options
 
@@ -168,4 +168,4 @@ that a newer version of your application wrote.
 
 - [Protobuf types](protobuf-types.md)
 - [Include related rows](../reads/include-related-rows.md)
-- [Leadseal](https://github.com/zZHorizonZz/leadseal)
+- [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema)

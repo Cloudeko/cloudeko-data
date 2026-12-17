@@ -5,7 +5,7 @@ Insert entities, merge them into the rows of their keys, update and delete rows,
 ## Before you begin
 
 The examples use an `OrdersBackend` of `Order` messages, as [Get started](../get-started.md) writes it, with the
-filters of `dev.horizon.basepoint.filter.Filter` imported statically.
+filters of `dev.cloudeko.database.filter.Filter` imported statically.
 
 ## Write by key
 
@@ -66,13 +66,13 @@ Future<Long> count = orders.table().execute(List.of(first, second), Conflict.ign
 ## Triggers
 
 A write that returns its rows gives them with the values that the triggers of the table wrote, such as those of a
-Leadseal rewrite. PostgreSQL returns the rows after its triggers. On MariaDB, SQLite and SQL Server, the write reads
+Cloudeko Schema rewrite. PostgreSQL returns the rows after its triggers. On MariaDB, SQLite and SQL Server, the write reads
 its rows again by their keys, in its transaction: SQLite returns the values from before its `AFTER` triggers, and SQL
 Server refuses to return rows from a table with triggers.
 
 ## Update and delete rows of a filter
 
-Build an update or a delete with Basepoint, in which you name fields, and run it:
+Build an update or a delete with Cloudeko Database, in which you name fields, and run it:
 
 ```java
 Future<Long> shipped = orders.execute(orders.update()
@@ -92,11 +92,11 @@ Future<Long> cleared = orders.execute(orders.delete().all());
 refuses.
 
 On MariaDB, which has no `RETURNING` for an update before version 13, `returning` of an update locks the rows of its
-filter in a transaction, updates them by their keys, and reads them again. Cinder does this on every version of
+filter in a transaction, updates them by their keys, and reads them again. Cloudeko Data does this on every version of
 MariaDB.
 
 ## Related
 
 - [Run in a transaction](../transactions/run-in-a-transaction.md)
 - [Troubleshooting writes](troubleshooting-writes.md)
-- [Basepoint updates](https://github.com/zZHorizonZz/basepoint/blob/main/docs/writes/update-rows.md)
+- [Cloudeko Database updates](https://github.com/cloudeko/cloudeko-database/blob/main/docs/writes/update-rows.md)

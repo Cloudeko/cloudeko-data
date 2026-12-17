@@ -1,6 +1,6 @@
 # Troubleshooting reads
 
-The errors of queries, includes, pages and streams, the most frequent first. Cinder checks a statement before it runs,
+The errors of queries, includes, pages and streams, the most frequent first. Cloudeko Data checks a statement before it runs,
 so these errors fail the future of the read and send nothing to the database. A stream throws them when it starts.
 
 ## The model of the table ... has no field ...
@@ -64,7 +64,7 @@ java.lang.IllegalArgumentException: The model of the table orders has no relatio
 ```
 
 **Cause:** `related` or an include of a name that is no relation of the model. An include goes under the name of its
-relation, because Cinder reads the related rows into the field of that name. Related rows with a filter of their
+relation, because Cloudeko Data reads the related rows into the field of that name. Related rows with a filter of their
 own, such as the recent posts of an author, need a relation field of their own.
 
 **Fix:** Use the name of the relation, which is the name of its field. For protobuf messages, see
@@ -75,7 +75,7 @@ own, such as the recent posts of an author, need a relation field of their own.
 ## page_token was issued for different arguments; start the listing again
 
 ```text
-dev.horizon.aquery.aip158.InvalidPageTokenException: page_token was issued for different arguments; start the listing again
+dev.cloudeko.aip.aip158.InvalidPageTokenException: page_token was issued for different arguments; start the listing again
 ```
 
 **Cause:** A page token of another list: another table, query, filter or order. A token that the database did not
@@ -174,7 +174,7 @@ java.lang.IllegalArgumentException: No model of the database has the table payme
 ```
 
 **Cause:** A statement inside a statement, such as an `exists` or a `subquery`, of a table that no table of the
-database has read yet, or of a table without a model. Cinder maps its fields with the model of its table.
+database has read yet, or of a table without a model. Cloudeko Data maps its fields with the model of its table.
 
 **Fix:** Start the statement from the table of its model, such as `database.table(Payment.getDefaultInstance())
 .query()`, or from a backend of the model.
@@ -190,7 +190,7 @@ java.lang.IllegalArgumentException: The field name has codecs that change its te
 **Cause:** `startsWith`, `contains`, `endsWith` or `like` of a text field whose codecs store it as other text, such as
 an encrypted field. The pattern would compare with the stored text, and find nothing.
 
-**Fix:** Filter such a field by equality, which Cinder sends through its codecs, or keep a field without a codec to
+**Fix:** Filter such a field by equality, which Cloudeko Data sends through its codecs, or keep a field without a codec to
 search by.
 
 **Verify:** The read gives the rows of the filter.

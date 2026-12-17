@@ -45,9 +45,9 @@ jobs:
       - name: Verify
         run: >-
           mvn --batch-mode --settings .github/maven-settings.xml --no-transfer-progress verify
-          -Dcinder.test.postgres.image=${{ matrix.servers.postgres }}
-          -Dcinder.test.mariadb.image=${{ matrix.servers.mariadb }}
-          -Dcinder.test.sqlserver.image=${{ matrix.servers.sqlserver }}
+          -Dcloudeko.data.test.postgres.image=${{ matrix.servers.postgres }}
+          -Dcloudeko.data.test.mariadb.image=${{ matrix.servers.mariadb }}
+          -Dcloudeko.data.test.sqlserver.image=${{ matrix.servers.sqlserver }}
         env:
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,7 +71,7 @@ jobs:
         if: success() && matrix.servers.name == 'newest'
         with:
           name: jars
-          path: '*/target/cinder*.jar'
+          path: '*/target/cloudeko-data*.jar'
           if-no-files-found: error
 
   publish-snapshot:
