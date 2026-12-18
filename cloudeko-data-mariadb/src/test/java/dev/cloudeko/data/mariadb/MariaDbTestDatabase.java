@@ -13,7 +13,7 @@ final class MariaDbTestDatabase implements TestDatabase {
   private static final int PORT = 3306;
 
   private static final MariaDBContainer CONTAINER = new MariaDBContainer(
-      System.getProperty("cloudeko.data.test.mariadb.image", "mariadb:11.8"));
+      System.getProperty("cloudeko.data.test.mariadb.image", "mariadb:13.0"));
 
   @Override
   public Driver driver() {

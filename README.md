@@ -76,10 +76,16 @@ To test another server version, set its image with a system property:
 | Property                      | Default                                      |
 | ----------------------------- | -------------------------------------------- |
 | `cloudeko.data.test.postgres.image`  | `postgres:17-alpine`                         |
-| `cloudeko.data.test.mariadb.image`   | `mariadb:11.8`                               |
+| `cloudeko.data.test.mariadb.image`   | `mariadb:13.0`                               |
 | `cloudeko.data.test.sqlserver.image` | `mcr.microsoft.com/mssql/server:2022-latest` |
 
 For example: `mvn verify -Dcloudeko.data.test.mariadb.image=mariadb:11.4`.
+
+To test the oldest version of each server that Cloudeko Data supports, run:
+
+```sh
+mvn verify -Poldest-databases
+```
 
 ## Resources
 
