@@ -9,7 +9,7 @@
   </parent>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-data-parent</artifactId>
-  <version>0.1.2</version>
+  <version>0.1.3-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Cloudeko Data</name>
   <description>Backends for entities on SQL databases, over Cloudeko Database and Vert.x, with protobuf messages as an
