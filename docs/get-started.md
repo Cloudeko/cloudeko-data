@@ -36,12 +36,12 @@ write its rows through a backend.
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-data-postgres</artifactId>
-       <version>0.1.2</version>
+       <version>0.1.3-SNAPSHOT</version>
      </dependency>
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-data-extension-protobuf</artifactId>
-       <version>0.1.2</version>
+       <version>0.1.3-SNAPSHOT</version>
      </dependency>
    </dependencies>
    ```
