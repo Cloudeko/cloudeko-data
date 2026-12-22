@@ -23,7 +23,7 @@ write its rows through a backend.
 1. Add the GitHub Packages repository, the driver for your database and the protobuf extension to your `pom.xml`.
    This guide uses PostgreSQL:
 
-   <!-- x-release-please-start-version -->
+   <!-- x-release-please-released-start-version -->
    ```xml
    <repositories>
      <repository>
@@ -36,16 +36,16 @@ write its rows through a backend.
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-data-postgres</artifactId>
-       <version>0.1.3-SNAPSHOT</version>
+       <version>0.1.2</version>
      </dependency>
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-data-extension-protobuf</artifactId>
-       <version>0.1.3-SNAPSHOT</version>
+       <version>0.1.2</version>
      </dependency>
    </dependencies>
    ```
-   <!-- x-release-please-end -->
+   <!-- x-release-please-released-end -->
 
    Also add the Vert.x client of your database, such as `io.vertx:vertx-pg-client`.
 
