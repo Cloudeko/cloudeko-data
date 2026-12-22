@@ -92,7 +92,9 @@ mvn verify -Poldest-databases
 - [Cloudeko Database](https://github.com/cloudeko/cloudeko-database), which writes the SQL of each database
 - [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema), which makes the migrations of the protobuf tables, and has
   their options
-- [Vert.x SQL clients](https://vertx.io/docs/vertx-sql-client/java/), which run the statements
+- The Vert.x clients that run the statements: [PostgreSQL](https://vertx.io/docs/vertx-pg-client/java/),
+  [MySQL](https://vertx.io/docs/vertx-mysql-client/java/), [SQL Server](https://vertx.io/docs/vertx-mssql-client/java/),
+  and [JDBC](https://vertx.io/docs/vertx-jdbc-client/java/)
 - [AIP-132](https://google.aip.dev/132), [AIP-158](https://google.aip.dev/158) and
   [AIP-160](https://google.aip.dev/160), the order, the pages and the filters of list requests
 - [AIP-134](https://google.aip.dev/134) and [AIP-157](https://google.aip.dev/157), update masks and read masks
