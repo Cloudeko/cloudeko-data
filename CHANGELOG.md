@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Cloudeko/cloudeko-data/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Fixes
+
+* a dynamic message can have timestamps and wrappers ([902f0ac](https://github.com/Cloudeko/cloudeko-data/commit/902f0acf73373fd2c42e43a23d46b697458f539e))
+
 ## [0.1.2](https://github.com/Cloudeko/cloudeko-data/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 
