@@ -8,6 +8,7 @@ import com.google.protobuf.Descriptors.EnumDescriptor;
 import com.google.protobuf.Descriptors.EnumValueDescriptor;
 import com.google.protobuf.Descriptors.FieldDescriptor;
 import com.google.protobuf.DoubleValue;
+import com.google.protobuf.DynamicMessage;
 import com.google.protobuf.FloatValue;
 import com.google.protobuf.Int32Value;
 import com.google.protobuf.Int64Value;
@@ -31,6 +32,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 /**
@@ -175,31 +177,60 @@ final class ProtobufCodec implements TypeCodec {
   private static Conversion message(ProtobufField<?> field) {
     Descriptor type = field.descriptor().getMessageType();
     return switch (type.getFullName()) {
-      case "google.protobuf.Timestamp" -> new Conversion(Instant.class, value -> instant((Timestamp) value),
-          stored -> timestamp((Instant) stored));
-      case "google.protobuf.BoolValue" -> new Conversion(Boolean.class, value -> ((BoolValue) value).getValue(),
-          stored -> BoolValue.of((Boolean) stored));
-      case "google.protobuf.Int32Value" -> new Conversion(Integer.class, value -> ((Int32Value) value).getValue(),
-          stored -> Int32Value.of((Integer) stored));
-      case "google.protobuf.UInt32Value" -> new Conversion(Long.class, value -> Integer.toUnsignedLong(
-          ((UInt32Value) value).getValue()), stored -> UInt32Value.of(((Long) stored).intValue()));
-      case "google.protobuf.Int64Value" -> new Conversion(Long.class, value -> ((Int64Value) value).getValue(),
-          stored -> Int64Value.of((Long) stored));
-      case "google.protobuf.UInt64Value" -> new Conversion(Long.class, value -> ((UInt64Value) value).getValue(),
-          stored -> UInt64Value.of((Long) stored));
-      case "google.protobuf.FloatValue" -> new Conversion(Float.class, value -> ((FloatValue) value).getValue(),
-          stored -> FloatValue.of((Float) stored));
-      case "google.protobuf.DoubleValue" -> new Conversion(Double.class, value -> ((DoubleValue) value).getValue(),
-          stored -> DoubleValue.of((Double) stored));
-      case "google.protobuf.StringValue" -> new Conversion(String.class, value -> ((StringValue) value).getValue(),
-          stored -> StringValue.of((String) stored));
-      case "google.protobuf.BytesValue" -> new Conversion(byte[].class, value -> ((BytesValue) value).getValue()
-          .toByteArray(), stored -> BytesValue.of(ByteString.copyFrom((byte[]) stored)));
+      case "google.protobuf.Timestamp" -> wellKnown(field, Timestamp.getDefaultInstance(), Instant.class,
+          ProtobufCodec::instant, stored -> timestamp((Instant) stored));
+      case "google.protobuf.BoolValue" -> wellKnown(field, BoolValue.getDefaultInstance(), Boolean.class,
+          BoolValue::getValue, stored -> BoolValue.of((Boolean) stored));
+      case "google.protobuf.Int32Value" -> wellKnown(field, Int32Value.getDefaultInstance(), Integer.class,
+          Int32Value::getValue, stored -> Int32Value.of((Integer) stored));
+      case "google.protobuf.UInt32Value" -> wellKnown(field, UInt32Value.getDefaultInstance(), Long.class,
+          value -> Integer.toUnsignedLong(value.getValue()), stored -> UInt32Value.of(((Long) stored).intValue()));
+      case "google.protobuf.Int64Value" -> wellKnown(field, Int64Value.getDefaultInstance(), Long.class,
+          Int64Value::getValue, stored -> Int64Value.of((Long) stored));
+      case "google.protobuf.UInt64Value" -> wellKnown(field, UInt64Value.getDefaultInstance(), Long.class,
+          UInt64Value::getValue, stored -> UInt64Value.of((Long) stored));
+      case "google.protobuf.FloatValue" -> wellKnown(field, FloatValue.getDefaultInstance(), Float.class,
+          FloatValue::getValue, stored -> FloatValue.of((Float) stored));
+      case "google.protobuf.DoubleValue" -> wellKnown(field, DoubleValue.getDefaultInstance(), Double.class,
+          DoubleValue::getValue, stored -> DoubleValue.of((Double) stored));
+      case "google.protobuf.StringValue" -> wellKnown(field, StringValue.getDefaultInstance(), String.class,
+          StringValue::getValue, stored -> StringValue.of((String) stored));
+      case "google.protobuf.BytesValue" -> wellKnown(field, BytesValue.getDefaultInstance(), byte[].class,
+          value -> value.getValue().toByteArray(), stored -> BytesValue.of(ByteString.copyFrom((byte[]) stored)));
       case DATE -> fields(field, LocalDate.class, "year", "month", "day");
       case TIME_OF_DAY -> fields(field, LocalTime.class, "hours", "minutes", "seconds", "nanos");
       case DECIMAL -> fields(field, BigDecimal.class, "value");
       default -> json(field);
     };
+  }
+
+  /**
+   * Gives the conversion of a message that protobuf-java has a class of. A field of a {@link DynamicMessage} holds the
+   * message as a {@code DynamicMessage} too, so its value is converted to the class, and back.
+   */
+  @SuppressWarnings("unchecked")
+  private static <M extends Message> Conversion wellKnown(ProtobufField<?> field, M prototype, Class<?> stored,
+      Function<M, Object> write, Function<Object, M> read) {
+    UnaryOperator<Object> column = value -> write.apply((M) (prototype.getClass().isInstance(value) ? value
+        : convert((Message) value, prototype)));
+    if (!(field.prototype() instanceof DynamicMessage)) {
+      return new Conversion(stored, column, read::apply);
+    }
+    Message own = DynamicMessage.getDefaultInstance(field.descriptor().getMessageType());
+    return new Conversion(stored, column, value -> convert(read.apply(value), own));
+  }
+
+  private static Message convert(Message value, Message prototype) {
+    String type = prototype.getDescriptorForType().getFullName();
+    if (!value.getDescriptorForType().getFullName().equals(type)) {
+      throw new IllegalArgumentException("The value is a " + value.getDescriptorForType().getFullName() + ", not a "
+          + type + ".");
+    }
+    try {
+      return prototype.newBuilderForType().mergeFrom(value.toByteString()).build();
+    } catch (InvalidProtocolBufferException failed) {
+      throw new IllegalArgumentException("The value is not a valid " + type + ".", failed);
+    }
   }
 
   /**

@@ -2,6 +2,7 @@ package dev.cloudeko.data.protobuf;
 
 import com.google.protobuf.DescriptorProtos.FieldOptions;
 import com.google.protobuf.Descriptors.FieldDescriptor;
+import com.google.protobuf.DynamicMessage;
 import com.google.protobuf.Extension;
 import com.google.protobuf.Message;
 import dev.cloudeko.data.Attribute;
@@ -71,7 +72,9 @@ public final class ProtobufField<M extends Message> implements Field<M, Object> 
 
   /**
    * Gives the type of the values of the field. An enum field takes any value of its enum: its value descriptor, the
-   * generated enum, the name or the number of a value, so its type is {@code Object}.
+   * generated enum, the name or the number of a value, so its type is {@code Object}. A message field of a
+   * {@code DynamicMessage} takes the generated class of the message or a {@code DynamicMessage}, so its type is
+   * {@code Message}.
    */
   @Override
   @SuppressWarnings("unchecked")
@@ -88,7 +91,8 @@ public final class ProtobufField<M extends Message> implements Field<M, Object> 
       case STRING -> String.class;
       case BYTE_STRING -> com.google.protobuf.ByteString.class;
       case ENUM -> Object.class;
-      case MESSAGE -> prototype.getDefaultInstanceForType().getField(descriptor).getClass();
+      case MESSAGE -> prototype instanceof DynamicMessage ? Message.class
+          : prototype.getDefaultInstanceForType().getField(descriptor).getClass();
     };
   }
 

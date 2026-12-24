@@ -107,3 +107,22 @@ message CustomerTag {
   string customer_id = 1 [(cloudeko.schema.v1.column) = {primary_key: true, foreign_key: {message: "shop.v1.Customer"}}];
   int64 tag_id = 2 [(cloudeko.schema.v1.column) = {primary_key: true, foreign_key: {message: "shop.v1.Tag"}}];
 }
+
+message Reading {
+  option (cloudeko.schema.v1.table) = {name: "readings"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  google.protobuf.Timestamp read_time = 2;
+  google.protobuf.BoolValue valid = 3;
+  google.protobuf.Int32Value channel = 4;
+  google.protobuf.UInt32Value pulses = 5;
+  google.protobuf.Int64Value total = 6;
+  google.protobuf.UInt64Value energy = 7;
+  google.protobuf.FloatValue voltage = 8;
+  google.protobuf.DoubleValue current = 9;
+  google.protobuf.StringValue unit = 10;
+  google.protobuf.BytesValue frame = 11;
+  State state = 12;
+  Address address = 13;
+  repeated string tags = 14;
+}
