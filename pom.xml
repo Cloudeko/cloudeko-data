@@ -37,7 +37,7 @@
   </modules>
   <properties>
     <github.repository>cloudeko-data</github.repository>
-    <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
+    <cloudeko-aip.version>0.1.2</cloudeko-aip.version>
     <cloudeko-database.version>0.1.1</cloudeko-database.version>
     <cloudeko-schema.version>0.1.1</cloudeko-schema.version>
   </properties>
